@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: shell('Settings','settings',~{::content})}">
+<body><section th:fragment="content">
+    <div class="page-heading">
+        <div><span class="eyebrow">PREFERENCES & SECURITY</span><h1>Settings <em>& profile.</em></h1>
+            <p class="muted">Review your account and manage your library workspace.</p></div>
+    </div>
+    <div class="flash success" role="status" th:if="${success}" th:text="${success}"></div>
+    <div class="flash error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+    <div class="settings-grid">
+        <section class="panel settings-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">YOUR PROFILE</span><h2>Account Information</h2></div>
+                <span class="action-icon">♙</span>
+            </div>
+            <dl class="settings-details">
+                <div><dt>Username</dt><dd th:text="${username}">librarian</dd></div>
+                <div><dt>Role</dt><dd>Librarian administrator</dd></div>
+                <div><dt>Account status</dt><dd><span class="settings-status">Active</span></dd></div>
+            </dl>
+        </section>
+
+        <section class="panel settings-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">LIBRARY WORKSPACE</span><h2>Library Information</h2></div>
+                <span class="action-icon">▤</span>
+            </div>
+            <dl class="settings-details">
+                <div><dt>Library</dt><dd>Bibliotheca — The Reading Room</dd></div>
+                <div><dt>Workspace</dt><dd>Catalogue, members, circulation and reports</dd></div>
+                <div><dt>Access</dt><dd>Private librarian account</dd></div>
+            </dl>
+        </section>
+    </div>
+
+    <div class="settings-grid settings-security-grid">
+        <section class="panel settings-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">ACCOUNT SECURITY</span><h2>Change Username</h2></div>
+            </div>
+            <p class="settings-intro">Verify your current password before choosing a unique username.</p>
+            <form th:action="@{/settings/username}" method="post" class="settings-form">
+                <div class="field">
+                    <label for="usernameCurrentPassword">Current password</label>
+                    <input id="usernameCurrentPassword" name="currentPassword" type="password"
+                           autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                    <label for="newUsername">New username</label>
+                    <input id="newUsername" name="newUsername" type="text" th:value="${username}"
+                           minlength="3" maxlength="80" autocomplete="username" required>
+                    <small>Use 3–80 characters. Usernames must be unique.</small>
+                </div>
+                <button class="button button-gold" type="submit">Save username <span>→</span></button>
+            </form>
+        </section>
+
+        <section class="panel settings-panel">
+            <div class="panel-heading">
+                <div><span class="eyebrow">ACCOUNT SECURITY</span><h2>Change Password</h2></div>
+            </div>
+            <p class="settings-intro">Verify your current password. Your new password is never shown or stored as plain text.</p>
+            <form th:action="@{/settings/password}" method="post" class="settings-form">
+                <div class="field">
+                    <label for="passwordCurrentPassword">Current password</label>
+                    <input id="passwordCurrentPassword" name="currentPassword" type="password"
+                           autocomplete="current-password" required>
+                </div>
+                <div class="field">
+                    <label for="newPassword">New password</label>
+                    <input id="newPassword" name="newPassword" type="password" minlength="12" maxlength="72"
+                           autocomplete="new-password" required>
+                </div>
+                <div class="field">
+                    <label for="confirmPassword">Confirm new password</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password" minlength="12" maxlength="72"
+                           autocomplete="new-password" required>
+                    <small>At least 12 characters with uppercase, lowercase, a number and a symbol (maximum 72 UTF-8 bytes).</small>
+                </div>
+                <button class="button button-gold" type="submit">Save password <span>→</span></button>
+            </form>
+        </section>
+    </div>
+
+    <section class="panel settings-panel settings-preferences">
+        <div class="panel-heading">
+            <div><span class="eyebrow">CURRENT LIBRARY RULES</span><h2>Application Preferences</h2></div>
+            <span class="count-pill">Configured</span>
+        </div>
+        <p class="settings-intro">These operating preferences are configured for this application.</p>
+        <dl class="settings-preference-grid">
+            <div><dt>Maximum active loans</dt><dd th:text="${maximumActiveLoans}">3</dd></div>
+            <div><dt>Loan period</dt><dd><span th:text="${loanPeriodDays}">14</span> days</dd></div>
+            <div><dt>Maximum renewals</dt><dd th:text="${maximumRenewals}">1</dd></div>
+            <div><dt>Fine per overdue day</dt><dd>₹<span th:text="${#numbers.formatDecimal(finePerDay, 1, 2)}">2.00</span></dd></div>
+        </dl>
+    </section>
+</section></body></html>

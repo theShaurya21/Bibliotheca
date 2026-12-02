@@ -4,6 +4,10 @@
 
 Start the application after configuring its MySQL connection and demo librarian credentials. Open `http://localhost:8080` and sign in with `DEMO_USERNAME` and `DEMO_PASSWORD`. The application stores password hashes; do not commit real passwords or use demo credentials in a deployment.
 
+## Change librarian credentials
+
+After signing in, open **Settings** from the left navigation. In **Change Username**, enter your current password and a unique new username, then select **Save username**. In **Change Password**, enter your current password and the new password twice, then select **Save password**. Passwords must be at least 12 characters and include uppercase and lowercase letters, a number and a symbol. Each change updates the existing librarian account, can be used to sign in immediately, and is preserved by the demo-data initializer on restart.
+
 ## Catalogue
 
 Open **Catalogue** to browse the paginated collection. Search by title, author, ISBN or publisher; optionally filter by category and whether copies are available. Use **Add a book** to enter a title, author, optional ISBN, category and total copies. Editing a title preserves the number of copies currently on loan. A book with circulation history cannot be deleted.

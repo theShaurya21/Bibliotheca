@@ -19,6 +19,11 @@ public class Librarian implements UserDetails {
 
     protected Librarian() {}
     public Librarian(String username, String password) { this.username = username; this.password = password; }
+    public void changeCredentials(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+    public Long getId() { return id; }
     @Override public Collection<? extends GrantedAuthority> getAuthorities() { return List.of(new SimpleGrantedAuthority("ROLE_LIBRARIAN")); }
     @Override public String getPassword() { return password; }
     @Override public String getUsername() { return username; }

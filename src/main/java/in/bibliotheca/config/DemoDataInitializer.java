@@ -20,7 +20,7 @@ public class DemoDataInitializer {
                                          @Value("${app.demo-password:}") String password) {
         return args -> {
             if (!enabled) return;
-            if (librarians.findByUsername(username).isEmpty()) {
+            if (librarians.count() == 0) {
                 if (password == null || password.isBlank())
                     throw new IllegalStateException("Set DEMO_PASSWORD to create the demo librarian account.");
                 librarians.save(new Librarian(username, encoder.encode(password)));
